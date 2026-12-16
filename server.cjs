@@ -1,0 +1,5 @@
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
+const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'};
+const root=__dirname;
+http.createServer((req,res)=>{const routes={'/':'index.html','/index.html':'index.html','/style.css':'style.css','/tour.js':'tour.js','/vendor/three.module.js':'vendor/three.module.js','/vendor/three.core.js':'vendor/three.core.js'};
+const f=routes[req.url?.split('?')[0]]; if(!f){res.writeHead(404).end();return;} fs.readFile(path.join(root,f),(err,data)=>{if(err){res.writeHead(500).end('Missing project file');return;}res.writeHead(200,{'Content-Type':types[path.extname(f)],'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'});res.end(data);});}).listen(5173,'127.0.0.1',()=>console.log('Aureline is running on http://localhost:5173/'));
